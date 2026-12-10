@@ -1,32 +1,31 @@
+# Playwright test artifacts and reports
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+
 # Dependencies
 node_modules/
-package-lock.json
-yarn.lock
 
-# Playwright
-.auth/
-test-results/
-test-artifacts/
-blob-report/
-playwright-report/
-/tests-examples/
-
-# IDE
-.vscode/
-.idea/
-*.swp
-*.swo
-*~
-.DS_Store
-
-# Environment
+# Environment variables and secrets
 .env
 .env.local
 .env.*.local
 
-# OS
-Thumbs.db
+# Logs and caches
+logs/
 *.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+.npm
+.eslintcache
+.cache/
+
+# OS and IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
