@@ -8,11 +8,19 @@
     "test:debug": "playwright test --debug",
     "test:headed": "playwright test --headed"
   },
-  "keywords": ["playwright", "testing", "automation", "saucedemo"],
+  "keywords": [
+    "playwright",
+    "testing",
+    "automation",
+    "saucedemo"
+  ],
   "author": "",
   "license": "ISC",
   "description": "Playwright test automation for saucedemo.com using Page Object Model",
   "devDependencies": {
     "@playwright/test": "^1.65.1"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10"
   }
 }

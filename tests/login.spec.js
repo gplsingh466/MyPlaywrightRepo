@@ -12,7 +12,7 @@ test.describe('Login Tests', () => {
     await loginPage.navigate();
   });
 
-  test('TC001: Successful login with valid credentials', async ({ page }) => {
+  test('@smoke TC001: Successful login with valid credentials', async ({ page }) => {
     // Arrange
     const username = 'standard_user';
     const password = 'secret_sauce';
@@ -27,7 +27,7 @@ test.describe('Login Tests', () => {
     expect(productCount).toBeGreaterThan(0);
   });
 
-  test('TC002: Login with invalid username', async ({ page }) => {
+  test('@regression TC002: Login with invalid username', async ({ page }) => {
     // Arrange
     const username = 'invalid_user';
     const password = 'secret_sauce';
@@ -42,7 +42,20 @@ test.describe('Login Tests', () => {
     expect(errorText).toContain('Username and password do not match');
   });
 
-  test('TC003: Login with invalid password', async ({ page }) => {
+  test('@regression TC003: Login with invalid password', async ({ page }) => {
+    // Arrange
+    const username = 'standard_user';
+    const password = 'wrong_password';
+
+    // Act
+    await loginPage.login(username, password);
+
+    // Assert
+    const isErrorVisible = await loginPage.isErrorMessageVisible();
+    expect(isErrorVisible).toBe(true);
+  });
+
+   test('TC004: Login with @regression invalid password', async ({ page }) => {
     // Arrange
     const username = 'standard_user';
     const password = 'wrong_password';
